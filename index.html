@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>경량 PDF 크롭 & 분할 도구</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Drag & Drop Overlay -->
+    <div id="drag-overlay" class="drag-overlay hidden">
+      <span>업로드할 PDF 파일을 여기에 드롭하세요</span>
+    </div>
+    <header class="app-header">
+      <h1>PDF Crop & Split</h1>
+      <div class="file-upload">
+        <label for="pdf-upload" class="upload-btn">PDF 파일 찾기</label>
+        <input type="file" id="pdf-upload" accept="application/pdf" />
+        <span id="file-name" class="file-name">선택된 파일 없음</span>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Left Panel: Preview & Crop -->
+      <section class="left-panel">
+        <div class="toolbar">
+          <button id="prev-page" class="icon-btn" disabled>&lt; 이전</button>
+          <span class="page-info">
+            <input type="number" id="page-input" value="1" min="1" disabled /> / <span id="total-pages">0</span>
+          </span>
+          <button id="next-page" class="icon-btn" disabled>다음 &gt;</button>
+          <div class="spacer"></div>
+          <label class="toggle-label">
+            <input type="checkbox" id="apply-all" checked />
+            모든 페이지에 크롭 적용
+          </label>
+        </div>
+
+        <div class="preview-area">
+          <div id="loading-indicator" class="loading-spinner-container hidden">
+            <div class="spinner"></div>
+            <span>페이지를 불러오는 중입니다...</span>
+          </div>
+          <div class="canvas-container" id="canvas-container">
+            <canvas id="pdf-render-canvas"></canvas>
+            <div id="crop-overlay" class="crop-overlay hidden"></div>
+          </div>
+        </div>
+        
+        <div class="thumbnails-track" id="thumbnails-track">
+          <!-- Thumbnails will be generated here -->
+        </div>
+      </section>
+
+      <!-- Right Panel: Rules & Export -->
+      <section class="right-panel">
+        <div class="panel-header">
+          <h2>분할 처리</h2>
+          <button id="add-rule-btn" class="primary-btn">규칙 추가</button>
+        </div>
+
+        <div class="rules-container">
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>시작</th>
+                <th>-</th>
+                <th>종료</th>
+                <th>파일명</th>
+                <th>삭제</th>
+              </tr>
+            </thead>
+            <tbody id="rules-tbody">
+              <!-- Rule rows go here -->
+            </tbody>
+          </table>
+          <div id="validation-errors" class="validation-errors"></div>
+        </div>
+
+        <div class="export-section">
+          <div class="progress-bar-container hidden" id="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+            <span class="progress-text" id="progress-text">0%</span>
+          </div>
+          <button id="export-btn" class="export-btn" disabled>ZIP으로 내보내기</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
